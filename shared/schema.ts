@@ -6,4 +6,8 @@ export interface Project {
   description: string;
   techStack: string[];
   link: string | null;
+  /** Live site or demo, if there is one. */
+  demo?: string;
+  /** Longer detail shown in the Details dialog. */
+  highlights?: string[];
 }
