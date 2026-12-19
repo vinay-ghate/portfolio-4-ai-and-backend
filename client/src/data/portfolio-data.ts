@@ -82,68 +82,69 @@ export const portfolioData = {
   projects: [
     {
       id: 1,
-      title: "InterVivy - AI-Powered Voice Interviewing Platform",
-      description:
-        "AI-powered hiring platform streamlining recruitment by automating voice-based interviews. Generates tailored questions from job descriptions and orchestrates conversational voice interviews that adapt dynamically to candidate responses, delivering detailed scoring and insights in a centralized recruiter dashboard.",
-      techStack: [
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "Clerk",
-        "Supabase",
-        "Gemini AI",
-        "Retell AI",
-      ],
-      link: "https://v1nay.is-a.dev",
-    },
-    {
-      id: 2,
       title: "Nexyn - Cognitive Memory Middleware for AI Agents",
       description:
-        "Stateful memory middleware for AI agents featuring a four-layer pipeline (sensory buffer, evaluator, consolidator, decay). Leverages LLM scoring to decay trivial memories and reinforce recalled entries, improving recall relevance by 25%.",
-      techStack: [
-        "Python",
-        "FastAPI",
-        "asyncio",
-        "PostgreSQL",
-        "Cognee",
-        "NVIDIA NIM",
-        "Llama 3.1",
-      ],
+        "Stateful memory middleware for AI agents with a four-layer pipeline (sensory buffer, evaluator, consolidator, decay). Llama 3.1 8B on NVIDIA NIM scores importance so trivial memories decay and recalled ones are reinforced, improving recall relevance by 25%.",
+      techStack: ["Python", "FastAPI", "asyncio", "PostgreSQL", "Cognee", "NVIDIA NIM", "Llama 3.1"],
       link: "https://github.com/vinay-ghate/nexyn-core",
     },
     {
-      id: 3,
-      title: "TalkWithDB - Agentic NL2SQL Engine",
+      id: 2,
+      title: "Enigma - Incident Root-Cause Engine",
       description:
-        "Autonomous agent executing natural language SQL queries on dynamic database schemas. Achieves 88% execution accuracy while cutting token usage by 35% and enforcing strict write-blocking guardrails.",
-      techStack: [
-        "Python",
-        "LangGraph",
-        "Gemini API",
-        "Streamlit",
-        "SQL",
-        "Guardrails",
-      ],
-      link: "https://github.com/vinay-ghate/TalkWithDB-AI-Agent",
+        "Incident investigation that pairs Google ADK agents with an adversarial Hypothesis/Challenger loop and a NetworkX causal graph. A deterministic Python gate checks temporal order and service reachability before any fix is drafted. Found the true cause in 5/5 seeded incidents, where a naive RAG baseline found 0/5.",
+      techStack: ["Python", "FastAPI", "Google ADK", "NetworkX", "React", "React Flow"],
+      link: "https://github.com/vinay-ghate/enigma",
+    },
+    {
+      id: 3,
+      title: "Medical RAG - Grounded Drug & Guideline Q&A",
+      description:
+        "Medical question-answering assistant that answers only from official FDA drug labels and clinical practice guidelines. Combines ChromaDB and BM25 hybrid retrieval with FlashRank cross-encoder reranking, inline source citations and safety policy guardrails.",
+      techStack: ["Python", "LangChain", "ChromaDB", "BM25", "FlashRank", "Guardrails"],
+      link: "https://github.com/vinay-ghate/medical-RAG",
     },
     {
       id: 4,
+      title: "oci-mcp - Self-Hosted MCP Server for Server Ops",
+      description:
+        "Model Context Protocol server that exposes command-line applications as MCP tools, with per-user API keys, scope-based authorization and dry-run plus explicit confirmation for state-changing actions.",
+      techStack: ["Python", "MCP", "Docker", "Oracle Cloud", "Authorization"],
+      link: "https://github.com/vinay-ghate/oci-mcp",
+    },
+    {
+      id: 5,
+      title: "Heimdall - AI Observability Platform",
+      description:
+        "Observability platform built on Motia that ingests logs, metrics and distributed traces, detects anomalies in real time, correlates events and manages incidents automatically.",
+      techStack: ["Python", "Motia", "Anomaly Detection", "Distributed Tracing", "Event-Driven"],
+      link: "https://github.com/vinay-ghate/Heimdall",
+    },
+    {
+      id: 6,
+      title: "TalkWithDB - Agentic NL2SQL Engine",
+      description:
+        "Autonomous agent that answers natural-language questions over dynamic database schemas. Reaches 88% execution accuracy, cuts token usage by 35% and enforces strict write-blocking guardrails.",
+      techStack: ["Python", "LangGraph", "Gemini API", "Streamlit", "SQL", "Guardrails"],
+      link: "https://github.com/vinay-ghate/TalkWithDB-AI-Agent",
+    },
+    {
+      id: 7,
+      title: "vmdash - Browser Terminal & VM Observability",
+      description:
+        "Browser terminal and light observability for your own VM. Rust gateway (axum, PTY) with an xterm.js UI and a frame codec written in Rust and compiled to WebAssembly.",
+      techStack: ["Rust", "axum", "WebAssembly", "xterm.js", "TypeScript"],
+      link: "https://github.com/vinay-ghate/vmdash",
+    },
+    {
+      id: 8,
       title: "Chikistalaya - AI Healthcare Platform",
       description:
-        "AI healthcare platform providing LLM workflows with strict data isolation, access control, and tool integrations for provider lookup and cost comparison.",
-      techStack: [
-        "Python",
-        "TypeScript",
-        "SQL",
-        "Docker",
-        "HuggingFace",
-        "Google Maps API",
-      ],
+        "Hackathon healthcare platform with LLM workflows, strict data isolation and access control, and tool integrations for provider lookup and treatment-cost comparison.",
+      techStack: ["Python", "TypeScript", "Docker", "Hugging Face", "Google Maps API"],
       link: "https://github.com/vinay-ghate/Chikistalaya",
     },
-  ],
-  skills: [
+  ],  skills: [
     {
       id: 1,
       category: "Languages",
