@@ -205,8 +205,8 @@ export default function Home() {
                 {projects[1] && (
                   <ProjectCell project={projects[1]} index={1} className="sm:col-span-2 lg:col-span-5" onDetails={openDetails} />
                 )}
-                {/* Row 2: next two projects, split evenly */}
-                {projects.slice(2, 4).map((project, index) => (
+                {/* Rows 2 and 3: next four projects, two per row */}
+                {projects.slice(2, 6).map((project, index) => (
                   <ProjectCell
                     key={project.id}
                     project={project}

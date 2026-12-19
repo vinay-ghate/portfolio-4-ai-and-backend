@@ -134,6 +134,16 @@ export function ProjectCell({
           <LayoutGrid className="w-4 h-4" />
           Details
         </button>
+        {project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-semibold text-muted-foreground hover:text-accent transition-colors"
+          >
+            Live <ArrowUpRight className="w-4 h-4" />
+          </a>
+        )}
         {project.link && (
           <a
             href={project.link}

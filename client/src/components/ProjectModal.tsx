@@ -54,7 +54,7 @@ export function ProjectModal({ projects, startIndex, onClose }: ProjectModalProp
       aria-label={project.title}
     >
       <div
-        className="relative w-full max-w-2xl border border-border bg-card p-7 md:p-9 overflow-hidden"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto overflow-x-hidden border border-border bg-card p-7 md:p-9"
         onClick={(e) => e.stopPropagation()}
       >
         <span
@@ -92,6 +92,16 @@ export function ProjectModal({ projects, startIndex, onClose }: ProjectModalProp
               <p className="text-sm text-muted-foreground mt-3 leading-relaxed max-w-[64ch]">
                 {project.description}
               </p>
+              {project.highlights && project.highlights.length > 0 && (
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed max-w-[64ch]">
+                  {project.highlights.map((point) => (
+                    <li key={point} className="flex gap-2.5">
+                      <span aria-hidden="true" className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <div className="flex flex-wrap gap-1.5 mt-5">
                 {project.techStack.map((tech) => (
                   <span key={tech} className="tech-chip">
@@ -125,16 +135,28 @@ export function ProjectModal({ projects, startIndex, onClose }: ProjectModalProp
               {index + 1} / {projects.length}
             </span>
           </div>
-          {project.link && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-accent text-sm font-semibold hover:underline underline-offset-4"
-            >
-              View on GitHub <ArrowUpRight className="w-4 h-4" />
-            </a>
-          )}
+          <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-accent text-sm font-semibold hover:underline underline-offset-4"
+              >
+                Live demo <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-accent text-sm font-semibold hover:underline underline-offset-4"
+              >
+                View on GitHub <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </motion.div>
